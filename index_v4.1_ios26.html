@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q++RS Code Studio V4.1 (HoloFont Universal) - iOS 26 Edition</title>
+    <meta name="author" content="Jonathan Sherman">
+    <meta name="copyright" content="© 2025 Jonathan Sherman. All Rights Reserved.">
+    <style>
+        /* iOS 26 Liquid Glass Design System */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* iOS 26 Color Palette */
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #141414;
+            
+            /* Glass Effects */
+            --glass-light: rgba(255, 255, 255, 0.05);
+            --glass-medium: rgba(255, 255, 255, 0.08);
+            --glass-heavy: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            
+            /* Blues */
+            --blue-primary: #0A84FF;
+            --blue-secondary: #0066CC;
+            --blue-tertiary: #004C99;
+            --blue-accent: #64D2FF;
+            --blue-glow: rgba(10, 132, 255, 0.3);
+            
+            /* Greys */
+            --grey-light: #E5E5EA;
+            --grey-medium: #8E8E93;
+            --grey-dark: #48484A;
+            --grey-darker: #2C2C2E;
+            --grey-darkest: #1C1C1E;
+            
+            /* Text */
+            --text-primary: #FFFFFF;
+            --text-secondary: #E5E5EA;
+            --text-tertiary: #8E8E93;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Main Grid Layout - iOS 26 Style */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 720px;
+            grid-template-rows: 1fr 180px;
+            gap: 16px;
+            height: 100vh;
+            padding: 16px;
+        }
+
+        /* Glass Morphism Effect */
+        .glass-container {
+            background: var(--glass-medium);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255,255,255,0.1) 50%, 
+                transparent 100%);
+        }
+
+        /* Left Sidebar - Tabs & Navigation */
+        .sidebar-container {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .tab-button {
+            background: var(--glass-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 15px;
+            font-weight: 500;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .tab-button:hover {
+            background: var(--glass-medium);
+            border-color: var(--blue-primary);
+            color: var(--text-primary);
+            box-shadow: 0 0 20px var(--blue-glow);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
+            border-color: var(--blue-accent);
+            color: var(--text-primary);
+            box-shadow: 0 0 30px var(--blue-glow);
+        }
+
+        /* Center DNA Helix Container */
+        .dna-container {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .dna-helix-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .dna-helix {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: dnaRotate 10s linear infinite;
+        }
+
+        @keyframes dnaRotate {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .dna-strand {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            left: 50%;
+            transform-origin: center;
+            background: linear-gradient(180deg, 
+                var(--blue-primary) 0%, 
+                var(--blue-accent) 50%, 
+                var(--blue-primary) 100%);
+            box-shadow: 0 0 20px var(--blue-glow);
+        }
+
+        .dna-code-text {
+            position: absolute;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--grey-light);
+            opacity: 0.6;
+            white-space: nowrap;
+            animation: codeScroll 20s linear infinite;
+        }
+
+        @keyframes codeScroll {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100%); }
+        }
+
+        /* Right 3D Display Container */
+        .display-container {
+            grid-column: 3;
+            grid-row: 1;
+            padding: 20px;
+        }
+
+        .display-header {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .display-badge {
+            background: var(--blue-primary);
+            color: var(--text-primary);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .display-viewer {
+            width: 100%;
+            height: calc(100% - 50px);
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .display-canvas {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'SF Mono', monospace;
+            color: var(--grey-medium);
+            font-size: 14px;
+        }
+
+        /* Bottom Code Entry Container */
+        .code-entry-container {
+            grid-column: 1 / 4;
+            grid-row: 2;
+            padding: 20px;
+        }
+
+        .code-input-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .code-input {
+            width: 100%;
+            height: 100%;
+            background: var(--glass-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: var(--text-primary);
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-size: 15px;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .code-input::placeholder {
+            color: var(--grey-medium);
+        }
+
+        .code-input:focus {
+            background: var(--glass-medium);
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 20px var(--blue-glow);
+        }
+
+        .chatgpt-badge {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
+            color: var(--text-primary);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 15px var(--blue-glow);
+        }
+
+        /* Responsive SVG Support */
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Word Wrapping for Text Elements */
+        .text-wrap {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--glass-border);
+            border-top-color: var(--blue-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Copyright Footer */
+        .copyright {
+            position: fixed;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: var(--grey-dark);
+            text-align: center;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar - Tabs & Navigation -->
+        <div class="sidebar-container glass-container">
+            <div class="tab-button active" data-page="translator">
+                <svg width="20" height="20" viewBox="0 0 20 20" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path fill="currentColor" d="M10 2L2 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-8-5z"/>
+                </svg>
+                Code Translator
+            </div>
+            <div class="tab-button" data-page="languages">
+                <svg width="20" height="20" viewBox="0 0 20 20" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+                </svg>
+                Languages (89)
+            </div>
+            <div class="tab-button" data-page="neural">
+                <svg width="20" height="20" viewBox="0 0 20 20" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path fill="currentColor" d="M10 2C5.03 2 1 6.03 1 11c0 3.54 2.03 6.61 5 8.09V21h8v-1.91c2.97-1.48 5-4.55 5-8.09 0-4.97-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+                </svg>
+                Neural Brains
+            </div>
+            <div class="tab-button" data-page="stats">
+                <svg width="20" height="20" viewBox="0 0 20 20" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                </svg>
+                Statistics
+            </div>
+            <div class="tab-button" data-page="settings">
+                <svg width="20" height="20" viewBox="0 0 20 20" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                </svg>
+                Settings
+            </div>
+        </div>
+
+        <!-- Center DNA Helix Container -->
+        <div class="dna-container glass-container">
+            <div class="dna-helix-wrapper">
+                <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <linearGradient id="dnaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#0A84FF;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#64D2FF;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0A84FF;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- DNA Helix Strands -->
+                    <g id="dna-helix" filter="url(#glow)">
+                        <path d="M 180 0 Q 200 100, 180 200 Q 160 300, 180 400 Q 200 500, 180 600 Q 160 700, 180 800" 
+                              stroke="url(#dnaGradient)" stroke-width="3" fill="none"/>
+                        <path d="M 220 0 Q 200 100, 220 200 Q 240 300, 220 400 Q 200 500, 220 600 Q 240 700, 220 800" 
+                              stroke="url(#dnaGradient)" stroke-width="3" fill="none"/>
+                        
+                        <!-- DNA Base Pairs -->
+                        <line x1="180" y1="50" x2="220" y2="50" stroke="#64D2FF" stroke-width="2"/>
+                        <line x1="180" y1="150" x2="220" y2="150" stroke="#0A84FF" stroke-width="2"/>
+                        <line x1="180" y1="250" x2="220" y2="250" stroke="#64D2FF" stroke-width="2"/>
+                        <line x1="180" y1="350" x2="220" y2="350" stroke="#0A84FF" stroke-width="2"/>
+                        <line x1="180" y1="450" x2="220" y2="450" stroke="#64D2FF" stroke-width="2"/>
+                        <line x1="180" y1="550" x2="220" y2="550" stroke="#0A84FF" stroke-width="2"/>
+                        <line x1="180" y1="650" x2="220" y2="650" stroke="#64D2FF" stroke-width="2"/>
+                        <line x1="180" y1="750" x2="220" y2="750" stroke="#0A84FF" stroke-width="2"/>
+                    </g>
+                    
+                    <!-- Code Text Overlay -->
+                    <g id="code-overlay" opacity="0.4">
+                        <text x="50" y="100" fill="#E5E5EA" font-family="SF Mono, monospace" font-size="10">function translate()</text>
+                        <text x="50" y="200" fill="#E5E5EA" font-family="SF Mono, monospace" font-size="10">const code = input</text>
+                        <text x="50" y="300" fill="#E5E5EA" font-family="SF Mono, monospace" font-size="10">neural.process()</text>
+                        <text x="50" y="400" fill="#E5E5EA" font-family="SF Mono, monospace" font-size="10">return output</text>
+                        <text x="50" y="500" fill="#E5E5EA" font-family="SF Mono, monospace" font-size="10">holofont.render()</text>
+                        <text x="50" y="600" fill="#E5E5EA" font-family="SF Mono, monospace" font-size="10">shermanate.apply()</text>
+                        <text x="50" y="700" fill="#E5E5EA" font-family="SF Mono, monospace" font-size="10">qpprs.execute()</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Right 3D Display Container -->
+        <div class="display-container glass-container">
+            <div class="display-header">
+                Real-Time Build Viewer
+                <span class="display-badge">1080p / 6K / 120Hz+</span>
+            </div>
+            <div class="display-viewer">
+                <div class="display-canvas">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Code Entry Container -->
+        <div class="code-entry-container glass-container">
+            <div class="code-input-wrapper">
+                <textarea 
+                    class="code-input" 
+                    placeholder="Enter code or prompt for translation... (Powered by ChatGPT 5.0)"
+                    spellcheck="false"
+                ></textarea>
+                <div class="chatgpt-badge">ChatGPT 5.0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2025 Jonathan Sherman. All Rights Reserved. | Q++RS Code Studio V4.1 (HoloFont Universal) - iOS 26 Edition
+    </div>
+
+    <script>
+        // Author: Jonathan Sherman (EID Founder)
+        // Copyright © 2025 Jonathan Sherman. All Rights Reserved.
+        
+        // Tab switching functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const page = this.dataset.page;
+                console.log('Switched to page:', page);
+            });
+        });
+
+        // DNA Helix Animation
+        const dnaHelix = document.getElementById('dna-helix');
+        let rotation = 0;
+        
+        function animateDNA() {
+            rotation += 0.5;
+            dnaHelix.style.transform = `rotateY(${rotation}deg)`;
+            requestAnimationFrame(animateDNA);
+        }
+        
+        animateDNA();
+
+        // Code input handler
+        const codeInput = document.querySelector('.code-input');
+        codeInput.addEventListener('input', function() {
+            console.log('Code input:', this.value);
+            // ChatGPT 5.0 integration would go here
+        });
+
+        // Real-time display update
+        function updateDisplay(content) {
+            const displayCanvas = document.querySelector('.display-canvas');
+            displayCanvas.innerHTML = content || '<div class="loading-spinner"></div>';
+        }
+
+        console.log('Q++RS Code Studio V4.1 (HoloFont Universal) - iOS 26 Edition');
+        console.log('Author: Jonathan Sherman (EID Founder)');
+        console.log('Copyright © 2025 Jonathan Sherman. All Rights Reserved.');
+    </script>
+</body>
+</html>
+

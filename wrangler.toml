@@ -1,0 +1,28 @@
+name = "qpprs-code-studio"
+main = "cloudflare_worker.js"
+compatibility_date = "2025-10-19"
+
+# Production Environment (default)
+[env.production]
+name = "qpprs-code-studio"
+workers_dev = true
+routes = [
+  { pattern = "qpprs-code-studio.workers.dev/*", zone_name = "workers.dev" }
+]
+
+# Development Environment
+[env.development]
+name = "qpprs-code-studio-dev"
+workers_dev = true
+
+# Staging Environment
+[env.staging]
+name = "qpprs-code-studio-staging"
+workers_dev = true
+
+# Environment Variables (can be set via dashboard or CLI)
+[vars]
+ENVIRONMENT = "production"
+VERSION = "1.0.0"
+AUTHOR = "Jonathan Sherman"
+

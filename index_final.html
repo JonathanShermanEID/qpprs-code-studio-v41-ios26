@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q++RS Code Studio V4.1 (HoloFont Universal) - iOS 26 Edition</title>
+    <meta name="author" content="Jonathan Sherman">
+    <meta name="copyright" content="© 2025 Jonathan Sherman. All Rights Reserved.">
+    <meta name="description" content="AI-powered code translation platform supporting 89 programming languages with iOS 26 liquid glass UI">
+    <link rel="stylesheet" href="styles_ios26.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar - Tabs & Navigation -->
+        <div class="sidebar-container glass-container">
+            <div class="logo-section">
+                <h1 class="app-title">Q++RS</h1>
+                <p class="app-subtitle">Code Studio V4.1</p>
+            </div>
+            
+            <div class="tab-button active" data-page="translator">
+                <svg width="20" height="20" viewBox="0 0 20 20" class="tab-icon">
+                    <path fill="currentColor" d="M10 2L2 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-8-5z"/>
+                </svg>
+                <span class="tab-text">Code Translator</span>
+            </div>
+            
+            <div class="tab-button" data-page="languages">
+                <svg width="20" height="20" viewBox="0 0 20 20" class="tab-icon">
+                    <path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+                </svg>
+                <span class="tab-text">Languages (89)</span>
+            </div>
+            
+            <div class="tab-button" data-page="neural">
+                <svg width="20" height="20" viewBox="0 0 20 20" class="tab-icon">
+                    <path fill="currentColor" d="M10 2C5.03 2 1 6.03 1 11c0 3.54 2.03 6.61 5 8.09V21h8v-1.91c2.97-1.48 5-4.55 5-8.09 0-4.97-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+                </svg>
+                <span class="tab-text">Neural Brains (1,209,880)</span>
+            </div>
+            
+            <div class="tab-button" data-page="stats">
+                <svg width="20" height="20" viewBox="0 0 20 20" class="tab-icon">
+                    <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                </svg>
+                <span class="tab-text">Statistics</span>
+            </div>
+            
+            <div class="tab-button" data-page="settings">
+                <svg width="20" height="20" viewBox="0 0 20 20" class="tab-icon">
+                    <path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L15.4 3.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L4.74 9.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                </svg>
+                <span class="tab-text">Settings</span>
+            </div>
+        </div>
+
+        <!-- Center DNA Helix Container -->
+        <div class="dna-container glass-container">
+            <div id="dna-helix-wrapper" class="dna-helix-wrapper"></div>
+        </div>
+
+        <!-- Right 3D Display Container -->
+        <div class="display-container glass-container">
+            <div class="display-header">
+                <span>Real-Time Build Viewer</span>
+                <span class="display-badge">1080p / 6K / 120Hz+</span>
+            </div>
+            <div class="display-viewer">
+                <div class="display-canvas">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Code Entry Container -->
+        <div class="code-entry-container glass-container">
+            <div class="code-input-wrapper">
+                <textarea 
+                    class="code-input" 
+                    placeholder="Enter code or prompt for translation... (Powered by ChatGPT 5.0)"
+                    spellcheck="false"
+                ></textarea>
+                <div class="chatgpt-badge">ChatGPT 5.0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2025 Jonathan Sherman. All Rights Reserved. | Q++RS Code Studio V4.1 (HoloFont Universal) - iOS 26 Edition
+    </div>
+
+    <script src="dna-3d-system.js"></script>
+    <script src="chatgpt5-integration.js"></script>
+    <script src="app-main.js"></script>
+</body>
+</html>
+

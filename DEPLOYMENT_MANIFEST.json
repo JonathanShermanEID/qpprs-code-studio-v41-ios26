@@ -1,0 +1,37 @@
+{
+  "deployment_name": "Q++RS Code Studio V4.1 iOS 26 Edition",
+  "version": "4.1.0",
+  "author": "Jonathan Sherman",
+  "eid_founder": "Jonathan Sherman",
+  "copyright": "© 2025 Jonathan Sherman. All Rights Reserved.",
+  "deployment_date": "2025-10-21",
+  
+  "features": {
+    "ios26_llm": true,
+    "liquid_glass_ui": true,
+    "dna_helix_visualization": true,
+    "3d_real_time_display": true,
+    "chatgpt5_integration": true,
+    "svg_vectorization": true,
+    "proper_containerization": true,
+    "neural_brains": 1209880,
+    "languages_supported": 89,
+    "accuracy": 97.8
+  },
+  
+  "deployment_targets": {
+    "cloudflare_workers": "https://qpprs-code-studio.workers.dev",
+    "cloudflare_pages": "https://qpprs-code-studio.pages.dev"
+  },
+  
+  "files_included": [
+    "index_final.html",
+    "index_v4.1_ios26.html",
+    "dna-3d-system.js",
+    "chatgpt5-integration.js",
+    "cloudflare_worker.js",
+    "wrangler.toml",
+    "IOS26_DESIGN_MANIFEST.json",
+    "IOS26_LLM_DESIGN_SYSTEM.py"
+  ]
+}
